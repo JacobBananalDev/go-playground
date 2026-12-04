@@ -18,7 +18,7 @@ go version
 go mod init github.com/JacobBananalDev/go-playground
 ```
 
-Confirm the repository owner matches the module path. Select a supported minimum Go version intentionally rather than assuming the newest installed compiler is required. Record the decision in this guide and `go.mod` when implementing GP-001. The `go` directive sets a minimum toolchain requirement, not an exact compiler pin. `GOTOOLCHAIN=auto` can select or download a newer compatible toolchain; CI should use an explicitly selected version and verify the effective compiler. Do not change a contributor's global Go settings automatically.
+Confirm the repository owner matches the module path. GP-001 uses Go 1.27.4 as the minimum supported Go toolchain. The `go 1.27.4` directive in `go.mod` records this requirement; it is a minimum toolchain requirement, not an exact compiler pin. `GOTOOLCHAIN=auto` can select or download a newer compatible toolchain, while CI should use an explicitly selected version and verify the effective compiler. Do not change a contributor's global Go settings automatically.
 
 Add `fundamentals/hello-world/main.go` as the first runnable example. Once packages exist:
 
